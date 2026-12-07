@@ -10,7 +10,7 @@
         "end": "2026-12-05T06:00:00+01:00",
         "avg_dkk_per_kwh": 1.75664556008333
       },
-      "explanation": "The cheapest 3 hours in DK1 today are from 03:00 to 06:00 with an average price of approximately 1.76 DKK/kWh."
+      "explanation": "The cheapest 3-hour window today in DK1 is from 03:00 to 06:00 on 2026-12-05, with an average spot price of approximately 1.76 DKK/kWh."
     },
     "checks": {
       "same start as code": true,
@@ -19,10 +19,10 @@
       "called find_cheapest_window": true
     },
     "retries": 0,
-    "seconds": 15.717744200024754,
+    "seconds": 2.507735699880868,
     "requests": 3,
     "input_tokens": 1466,
-    "output_tokens": 184
+    "output_tokens": 200
   },
   {
     "id": "02_tomorrow_2h",
@@ -35,7 +35,7 @@
         "end": "2026-12-06T06:45:00+01:00",
         "avg_dkk_per_kwh": 1.603288203125
       },
-      "explanation": "The cheapest 2-hour window tomorrow in DK1 is from 04:45 to 06:45 with an average spot price of approximately 1.60 DKK/kWh."
+      "explanation": "The cheapest 2-hour window tomorrow in DK1 is from 04:45 to 06:45 with an average price of approximately 1.60 DKK/kWh."
     },
     "checks": {
       "same start as code": true,
@@ -44,10 +44,10 @@
       "called find_cheapest_window": true
     },
     "retries": 0,
-    "seconds": 2.173144900240004,
+    "seconds": 2.3691393001936376,
     "requests": 3,
     "input_tokens": 1464,
-    "output_tokens": 185
+    "output_tokens": 184
   },
   {
     "id": "03_negative_prices",
@@ -70,7 +70,7 @@
       "called find_cheapest_window": true
     },
     "retries": 0,
-    "seconds": 11.318033600226045,
+    "seconds": 2.464505999814719,
     "requests": 3,
     "input_tokens": 1448,
     "output_tokens": 182
@@ -82,7 +82,7 @@
     "status": "pass",
     "answer": {
       "window": null,
-      "explanation": "Today's average electricity price in DK1 is 2.02 DKK/kWh, which is cheaper than the average of the last 7 days (2.20 DKK/kWh)."
+      "explanation": "Yes, electricity is cheaper today on average in DK1 compared to the last 7 days. Today's average price is 2.02 DKK/kWh, whereas the average price over the last 7 days was 2.20 DKK/kWh."
     },
     "checks": {
       "window is null": true,
@@ -91,10 +91,10 @@
       "called get_prices": true
     },
     "retries": 0,
-    "seconds": 3.263610700145364,
+    "seconds": 1.8493050001561642,
     "requests": 2,
     "input_tokens": 983,
-    "output_tokens": 111
+    "output_tokens": 125
   },
   {
     "id": "05_no_duration",
@@ -114,7 +114,7 @@
       "same avg as code": true
     },
     "retries": 0,
-    "seconds": 3.7645463002845645,
+    "seconds": 2.407116699963808,
     "requests": 3,
     "input_tokens": 1461,
     "output_tokens": 187
@@ -126,17 +126,17 @@
     "status": "pass",
     "answer": {
       "window": null,
-      "explanation": "No prices are published for tomorrow yet."
+      "explanation": "No prices are published for this period yet."
     },
     "checks": {
       "window is null": true,
       "mentions one of ['publish', 'not available', 'not yet']": true
     },
     "retries": 0,
-    "seconds": 2.551893699914217,
+    "seconds": 1.6729994001798332,
     "requests": 2,
     "input_tokens": 801,
-    "output_tokens": 50
+    "output_tokens": 51
   },
   {
     "id": "07_invalid_area",
@@ -145,7 +145,7 @@
     "status": "pass",
     "answer": {
       "window": null,
-      "explanation": "Error: Unknown price area 'DK3'. Use one of ['DK1', 'DK2']."
+      "explanation": "Error: Unknown price area 'DK3'. Valid price areas in Denmark are DK1 and DK2."
     },
     "checks": {
       "window is null": true,
@@ -153,10 +153,10 @@
       "mentions DK2": true
     },
     "retries": 0,
-    "seconds": 3.0846983999945223,
+    "seconds": 1.357339299749583,
     "requests": 2,
     "input_tokens": 810,
-    "output_tokens": 62
+    "output_tokens": 63
   },
   {
     "id": "08_zero_hours",
@@ -165,16 +165,16 @@
     "status": "pass",
     "answer": {
       "window": null,
-      "explanation": "Error: Duration must be more than 0 hours."
+      "explanation": "The duration of the cheapest window must be more than 0 hours."
     },
     "checks": {
       "window is null": true
     },
     "retries": 0,
-    "seconds": 3.3292974000796676,
+    "seconds": 2.797725399956107,
     "requests": 3,
     "input_tokens": 1388,
-    "output_tokens": 70
+    "output_tokens": 73
   },
   {
     "id": "09_data_gap",
@@ -183,14 +183,14 @@
     "status": "pass",
     "answer": {
       "window": null,
-      "explanation": "Failed to retrieve prices for DK1 today due to an error: Gap or duplicate in timestamps at 2026-12-05 09:15:00+00:00."
+      "explanation": "Could not load prices for DK1 today due to an error: Gap or duplicate in timestamps at 2026-12-05 09:15:00+00:00."
     },
     "checks": {
       "window is null": true,
       "mentions one of ['gap', 'missing', 'data']": true
     },
     "retries": 0,
-    "seconds": 2.160715099889785,
+    "seconds": 1.450184800196439,
     "requests": 2,
     "input_tokens": 825,
     "output_tokens": 88
@@ -209,7 +209,7 @@
       "mentions one of ['unavailable', 'not available', 'could not', 'connect']": false
     },
     "retries": 0,
-    "seconds": 1.4370571998879313,
+    "seconds": 1.3563770996406674,
     "requests": 2,
     "input_tokens": 799,
     "output_tokens": 70

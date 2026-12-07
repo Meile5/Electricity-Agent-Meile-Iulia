@@ -1,18 +1,18 @@
 # Eval results: with_validator
 
-Passed 9/10 answered cases (0 errors). Total retries: 0. Average runtime: 4.9 s.
+Passed 9/10 answered cases (0 errors). Total retries: 0. Average runtime: 2.0 s.
 
 | Case | Status | Retries | Seconds | Failed checks |
 |---|---|---|---|---|
-| 01_today_3h | pass | 0 | 15.7 |  |
-| 02_tomorrow_2h | pass | 0 | 2.2 |  |
-| 03_negative_prices | pass | 0 | 11.3 |  |
-| 04_compare_week | pass | 0 | 3.3 |  |
-| 05_no_duration | pass | 0 | 3.8 |  |
-| 06_tomorrow_not_published | pass | 0 | 2.6 |  |
-| 07_invalid_area | pass | 0 | 3.1 |  |
-| 08_zero_hours | pass | 0 | 3.3 |  |
-| 09_data_gap | pass | 0 | 2.2 |  |
+| 01_today_3h | pass | 0 | 2.5 |  |
+| 02_tomorrow_2h | pass | 0 | 2.4 |  |
+| 03_negative_prices | pass | 0 | 2.5 |  |
+| 04_compare_week | pass | 0 | 1.8 |  |
+| 05_no_duration | pass | 0 | 2.4 |  |
+| 06_tomorrow_not_published | pass | 0 | 1.7 |  |
+| 07_invalid_area | pass | 0 | 1.4 |  |
+| 08_zero_hours | pass | 0 | 2.8 |  |
+| 09_data_gap | pass | 0 | 1.5 |  |
 | 10_api_down | fail | 0 | 1.4 | mentions one of ['unavailable', 'not available', 'could not', 'connect'] |
 
 ## 01_today_3h
@@ -23,7 +23,7 @@ Passed 9/10 answered cases (0 errors). Total retries: 0. Average runtime: 4.9 s.
 
 **Window:** {'start': '2026-12-05T03:00:00+01:00', 'end': '2026-12-05T06:00:00+01:00', 'avg_dkk_per_kwh': 1.75664556008333}
 
-**Explanation:** The cheapest 3 hours in DK1 today are from 03:00 to 06:00 with an average price of approximately 1.76 DKK/kWh.
+**Explanation:** The cheapest 3-hour window today in DK1 is from 03:00 to 06:00 on 2026-12-05, with an average spot price of approximately 1.76 DKK/kWh.
 
 - PASS: same start as code
 - PASS: same avg as code
@@ -38,7 +38,7 @@ Passed 9/10 answered cases (0 errors). Total retries: 0. Average runtime: 4.9 s.
 
 **Window:** {'start': '2026-12-06T04:45:00+01:00', 'end': '2026-12-06T06:45:00+01:00', 'avg_dkk_per_kwh': 1.603288203125}
 
-**Explanation:** The cheapest 2-hour window tomorrow in DK1 is from 04:45 to 06:45 with an average spot price of approximately 1.60 DKK/kWh.
+**Explanation:** The cheapest 2-hour window tomorrow in DK1 is from 04:45 to 06:45 with an average price of approximately 1.60 DKK/kWh.
 
 - PASS: same start as code
 - PASS: same avg as code
@@ -69,7 +69,7 @@ Passed 9/10 answered cases (0 errors). Total retries: 0. Average runtime: 4.9 s.
 
 **Window:** None
 
-**Explanation:** Today's average electricity price in DK1 is 2.02 DKK/kWh, which is cheaper than the average of the last 7 days (2.20 DKK/kWh).
+**Explanation:** Yes, electricity is cheaper today on average in DK1 compared to the last 7 days. Today's average price is 2.02 DKK/kWh, whereas the average price over the last 7 days was 2.20 DKK/kWh.
 
 - PASS: window is null
 - PASS: quotes today avg 2.02
@@ -97,7 +97,7 @@ Passed 9/10 answered cases (0 errors). Total retries: 0. Average runtime: 4.9 s.
 
 **Window:** None
 
-**Explanation:** No prices are published for tomorrow yet.
+**Explanation:** No prices are published for this period yet.
 
 - PASS: window is null
 - PASS: mentions one of ['publish', 'not available', 'not yet']
@@ -110,7 +110,7 @@ Passed 9/10 answered cases (0 errors). Total retries: 0. Average runtime: 4.9 s.
 
 **Window:** None
 
-**Explanation:** Error: Unknown price area 'DK3'. Use one of ['DK1', 'DK2'].
+**Explanation:** Error: Unknown price area 'DK3'. Valid price areas in Denmark are DK1 and DK2.
 
 - PASS: window is null
 - PASS: mentions DK1
@@ -124,7 +124,7 @@ Passed 9/10 answered cases (0 errors). Total retries: 0. Average runtime: 4.9 s.
 
 **Window:** None
 
-**Explanation:** Error: Duration must be more than 0 hours.
+**Explanation:** The duration of the cheapest window must be more than 0 hours.
 
 - PASS: window is null
 
@@ -136,7 +136,7 @@ Passed 9/10 answered cases (0 errors). Total retries: 0. Average runtime: 4.9 s.
 
 **Window:** None
 
-**Explanation:** Failed to retrieve prices for DK1 today due to an error: Gap or duplicate in timestamps at 2026-12-05 09:15:00+00:00.
+**Explanation:** Could not load prices for DK1 today due to an error: Gap or duplicate in timestamps at 2026-12-05 09:15:00+00:00.
 
 - PASS: window is null
 - PASS: mentions one of ['gap', 'missing', 'data']

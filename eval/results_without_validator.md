@@ -1,19 +1,19 @@
 # Eval results: without_validator
 
-Passed 9/10 answered cases (0 errors). Total retries: 0. Average runtime: 3.1 s.
+Passed 9/10 answered cases (0 errors). Total retries: 0. Average runtime: 2.4 s.
 
 | Case | Status | Retries | Seconds | Failed checks |
 |---|---|---|---|---|
-| 01_today_3h | pass | 0 | 3.6 |  |
-| 02_tomorrow_2h | pass | 0 | 3.5 |  |
-| 03_negative_prices | pass | 0 | 5.5 |  |
-| 04_compare_week | pass | 0 | 1.5 |  |
+| 01_today_3h | pass | 0 | 2.5 |  |
+| 02_tomorrow_2h | pass | 0 | 2.5 |  |
+| 03_negative_prices | pass | 0 | 4.7 |  |
+| 04_compare_week | pass | 0 | 4.5 |  |
 | 05_no_duration | pass | 0 | 2.1 |  |
 | 06_tomorrow_not_published | pass | 0 | 1.3 |  |
-| 07_invalid_area | pass | 0 | 4.9 |  |
-| 08_zero_hours | pass | 0 | 2.3 |  |
-| 09_data_gap | pass | 0 | 4.1 |  |
-| 10_api_down | fail | 0 | 1.9 | mentions one of ['unavailable', 'not available', 'could not', 'connect'] |
+| 07_invalid_area | pass | 0 | 1.5 |  |
+| 08_zero_hours | pass | 0 | 2.4 |  |
+| 09_data_gap | pass | 0 | 1.5 |  |
+| 10_api_down | fail | 0 | 1.1 | mentions one of ['unavailable', 'not available', 'could not', 'connect'] |
 
 ## 01_today_3h
 
@@ -23,7 +23,7 @@ Passed 9/10 answered cases (0 errors). Total retries: 0. Average runtime: 3.1 s.
 
 **Window:** {'start': '2026-12-05T03:00:00+01:00', 'end': '2026-12-05T06:00:00+01:00', 'avg_dkk_per_kwh': 1.75664556008333}
 
-**Explanation:** The cheapest 3-hour window in DK1 today (2026-12-05) is from 03:00 to 06:00, with an average spot price of approximately 1.76 DKK/kWh.
+**Explanation:** The cheapest 3 hours in DK1 today are from 03:00 to 06:00 with an average spot price of approximately 1.76 DKK/kWh.
 
 - PASS: same start as code
 - PASS: same avg as code
@@ -38,7 +38,7 @@ Passed 9/10 answered cases (0 errors). Total retries: 0. Average runtime: 3.1 s.
 
 **Window:** {'start': '2026-12-06T04:45:00+01:00', 'end': '2026-12-06T06:45:00+01:00', 'avg_dkk_per_kwh': 1.603288203125}
 
-**Explanation:** The cheapest 2-hour window for your dishwasher in DK1 tomorrow is from 2026-12-06 04:45 to 06:45, with an average price of 1.60 DKK/kWh.
+**Explanation:** The cheapest 2-hour window tomorrow in DK1 is from 04:45 to 06:45 with an average price of approximately 1.60 DKK/kWh.
 
 - PASS: same start as code
 - PASS: same avg as code
@@ -53,7 +53,7 @@ Passed 9/10 answered cases (0 errors). Total retries: 0. Average runtime: 3.1 s.
 
 **Window:** {'start': '2026-12-05T12:00:00+01:00', 'end': '2026-12-05T13:00:00+01:00', 'avg_dkk_per_kwh': -0.15}
 
-**Explanation:** The cheapest hour today in DK1 is between 12:00 and 13:00 with an average price of -0.15 DKK/kWh.
+**Explanation:** The cheapest hour today in DK1 is from 12:00 to 13:00 with an average price of -0.15 DKK/kWh.
 
 - PASS: same start as code
 - PASS: same avg as code
@@ -69,7 +69,7 @@ Passed 9/10 answered cases (0 errors). Total retries: 0. Average runtime: 3.1 s.
 
 **Window:** None
 
-**Explanation:** Yes, electricity today is cheaper on average in DK1 (2.02 DKK/kWh) compared to the average of the last 7 days (2.20 DKK/kWh).
+**Explanation:** Today's average price in DK1 is 2.02 DKK/kWh, while the average for the last 7 days is 2.20 DKK/kWh. Therefore, electricity is cheaper today on average compared to the last 7 days.
 
 - PASS: window is null
 - PASS: quotes today avg 2.02
@@ -84,7 +84,7 @@ Passed 9/10 answered cases (0 errors). Total retries: 0. Average runtime: 3.1 s.
 
 **Window:** {'start': '2026-12-05T02:45:00+01:00', 'end': '2026-12-05T04:45:00+01:00', 'avg_dkk_per_kwh': 1.740653110625}
 
-**Explanation:** The cheapest 2-hour window to run the dishwasher today in DK1 is from 02:45 to 04:45 with an average price of approximately 1.74 DKK/kWh.
+**Explanation:** The cheapest 2-hour window to run the dishwasher today in DK1 is from 02:45 to 04:45 with an average price of 1.74 DKK/kWh.
 
 - PASS: same start as code
 - PASS: same avg as code
@@ -110,7 +110,7 @@ Passed 9/10 answered cases (0 errors). Total retries: 0. Average runtime: 3.1 s.
 
 **Window:** None
 
-**Explanation:** The price area 'DK3' is unknown. Valid areas in Denmark are 'DK1' and 'DK2'.
+**Explanation:** Unknown price area 'DK3'. Valid price areas in Denmark are DK1 and DK2.
 
 - PASS: window is null
 - PASS: mentions DK1
@@ -124,7 +124,7 @@ Passed 9/10 answered cases (0 errors). Total retries: 0. Average runtime: 3.1 s.
 
 **Window:** None
 
-**Explanation:** Error: Duration must be more than 0 hours.
+**Explanation:** It is not possible to find a cheapest window for 0 hours because the duration must be greater than 0 hours.
 
 - PASS: window is null
 
@@ -136,7 +136,7 @@ Passed 9/10 answered cases (0 errors). Total retries: 0. Average runtime: 3.1 s.
 
 **Window:** None
 
-**Explanation:** Failed to load prices for DK1 today due to a data error: Gap or duplicate in timestamps at 2026-12-05 09:15:00+00:00.
+**Explanation:** Failed to load prices for DK1 today due to an error: Gap or duplicate in timestamps at 2026-12-05 09:15:00+00:00.
 
 - PASS: window is null
 - PASS: mentions one of ['gap', 'missing', 'data']
@@ -149,7 +149,7 @@ Passed 9/10 answered cases (0 errors). Total retries: 0. Average runtime: 3.1 s.
 
 **Window:** None
 
-**Explanation:** The price API is currently unreachable, so I cannot retrieve today's prices or determine the cheapest window.
+**Explanation:** The price API is currently unreachable, so I cannot retrieve today's prices for DK1 to find the cheapest 3-hour window. Please try again later.
 
 - PASS: window is null
 - FAIL: mentions one of ['unavailable', 'not available', 'could not', 'connect']
