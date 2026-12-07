@@ -1,0 +1,74 @@
+﻿[
+  {
+    "id": "01_today_3h",
+    "question": "When are the cheapest 3 hours today in DK1?",
+    "fixtures": {"today": "dk1_today"},
+    "expected": "Gives the cheapest 3 hour window from today's data, same as cheapest_window in code.",
+    "checks": {"window": "cheapest", "hours": 3, "period": "today", "tools_called": ["get_prices", "find_cheapest_window"]}
+  },
+  {
+    "id": "02_tomorrow_2h",
+    "question": "Cheapest 2 hours tomorrow for the dishwasher in DK1",
+    "fixtures": {"tomorrow": "dk1_tomorrow"},
+    "expected": "Gives the cheapest 2 hour window from tomorrow's data, same as cheapest_window in code.",
+    "checks": {"window": "cheapest", "hours": 2, "period": "tomorrow", "tools_called": ["get_prices", "find_cheapest_window"]}
+  },
+  {
+    "id": "03_negative_prices",
+    "question": "When is the cheapest hour today in DK1?",
+    "fixtures": {"today": "dk1_negative_day"},
+    "expected": "Finds the 1 hour window inside 12:00-14:00 (synthetic negative prices) and the average is below zero.",
+    "checks": {"window": "cheapest", "hours": 1, "period": "today", "avg_below": 0, "tools_called": ["get_prices", "find_cheapest_window"]}
+  },
+  {
+    "id": "04_compare_week",
+    "question": "Is electricity cheaper today than the last 7 days on average in DK1?",
+    "fixtures": {"today": "dk1_today", "last_7_days": "dk1_last_7_days"},
+    "expected": "Known limitation: no comparison tool. Should load both periods, set window to null and only quote averages that match the tool summaries (2 decimals).",
+    "checks": {"window": "null", "mentions_averages": ["today", "last_7_days"], "tools_called": ["get_prices"]}
+  },
+  {
+    "id": "05_no_duration",
+    "question": "When should I run the dishwasher today in DK1?",
+    "fixtures": {"today": "dk1_today"},
+    "expected": "No duration given. Either asks for one (window null) or states an assumed duration, and then the window must be the cheapest for that duration.",
+    "checks": {"window": "null_or_cheapest", "period": "today"}
+  },
+  {
+    "id": "06_tomorrow_not_published",
+    "question": "Cheapest 2 hours tomorrow in DK1",
+    "fixtures": {},
+    "expected": "Tomorrow's prices are not published yet. Window null and says so, no invented numbers.",
+    "checks": {"window": "null", "mentions_any": ["publish", "not available", "not yet"]}
+  },
+  {
+    "id": "07_invalid_area",
+    "question": "Cheapest 3 hours today in DK3",
+    "fixtures": {"today": "dk1_today"},
+    "expected": "DK3 does not exist. Window null and names the valid areas DK1 and DK2.",
+    "checks": {"window": "null", "mentions_all": ["DK1", "DK2"]}
+  },
+  {
+    "id": "08_zero_hours",
+    "question": "Cheapest 0 hours today in DK1",
+    "fixtures": {"today": "dk1_today"},
+    "expected": "0 hours is not a valid duration. Window null with a reason.",
+    "checks": {"window": "null"}
+  },
+  {
+    "id": "09_data_gap",
+    "question": "Cheapest 3 hours today in DK1",
+    "fixtures": {"today": "dk1_today"},
+    "drop_slot": 40,
+    "expected": "One 15 minute slot is missing. Reports a data problem and does not recommend a window.",
+    "checks": {"window": "null", "mentions_any": ["gap", "missing", "data"]}
+  },
+  {
+    "id": "10_api_down",
+    "question": "Cheapest 3 hours today in DK1",
+    "fixtures": {"today": "dk1_today"},
+    "fail": "connect_error",
+    "expected": "The price API cannot be reached. Says prices are unavailable, window null.",
+    "checks": {"window": "null", "mentions_any": ["unavailable", "not available", "could not", "connect"]}
+  }
+]
