@@ -20,3 +20,8 @@ def build_model(name: str | None = None):
 
     provider = OpenAIProvider(base_url=os.environ["LLM_BASE_URL"], api_key=os.environ["LLM_API_KEY"])
     return OpenAIChatModel(name, provider=provider)
+
+def build_judge_model():
+    """The judge runs on Groq, a different provider than the agent, so it isn't grading its own model."""
+    provider = OpenAIProvider(base_url="https://api.groq.com/openai/v1", api_key=os.environ["GROQ_API_KEY"])
+    return OpenAIChatModel(os.environ.get("JUDGE_MODEL", "openai/gpt-oss-120b"), provider=provider)

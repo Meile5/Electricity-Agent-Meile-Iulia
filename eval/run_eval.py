@@ -11,7 +11,7 @@ from statistics import mean
 
 import httpx
 from pydantic_ai import UsageLimits, exceptions  # same UsageLimits import as in run.py
-from pydantic_ai.messages import ToolCallPart
+from pydantic_ai.messages import ToolCallPart, ToolReturnPart
 
 from eval.fixtures import fetcher, load_records
 from price_agent.agent import Deps, make_agent
@@ -105,8 +105,12 @@ def run_case(agent, case):
         "status": "pass" if all(checks.values()) else "fail",
         "answer": result.output.model_dump(mode="json"),
         "checks": checks,
+        "tool_results": [{"tool": p.tool_name, "content": str(p.content)}  # evidence for the judge
+                         for m in messages for p in m.parts
+                         if isinstance(p, ToolReturnPart) and p.tool_name != "final_result"],
         "retries": max(sum(isinstance(p, ToolCallPart) and p.tool_name == "final_result"
                            for m in messages for p in m.parts) - 1, 0),  # extra final answers = retries
+        "infra_attempts": attempt,
         "seconds": seconds,
         "requests": getattr(usage, "requests", None),
         "input_tokens": getattr(usage, "input_tokens", None),

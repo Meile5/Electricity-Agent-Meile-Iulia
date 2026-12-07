@@ -1,0 +1,383 @@
+[
+  {
+    "id": "01_today_3h",
+    "question": "When are the cheapest 3 hours today in DK1?",
+    "expected": "Gives the cheapest 3 hour window from today's data, same as cheapest_window in code.",
+    "status": "pass",
+    "answer": {
+      "window": {
+        "start": "2026-12-05T03:00:00+01:00",
+        "end": "2026-12-05T06:00:00+01:00",
+        "avg_dkk_per_kwh": 1.75664556008333
+      },
+      "explanation": "The cheapest 3-hour window in DK1 today is from 2026-12-05 03:00 to 06:00, with an average price of approximately 1.76 DKK/kWh."
+    },
+    "checks": {
+      "same start as code": true,
+      "same avg as code": true,
+      "called get_prices": true,
+      "called find_cheapest_window": true
+    },
+    "tool_results": [
+      {
+        "tool": "get_prices",
+        "content": "Loaded 96 slots from 2026-12-05 00:00 to 2026-12-05 23:45 Danish time. Lowest 1.70, highest 2.61, average 2.02 DKK/kWh."
+      },
+      {
+        "tool": "find_cheapest_window",
+        "content": "start=datetime.datetime(2026, 12, 5, 3, 0, tzinfo=zoneinfo.ZoneInfo(key='Europe/Copenhagen')) end=datetime.datetime(2026, 12, 5, 6, 0, tzinfo=zoneinfo.ZoneInfo(key='Europe/Copenhagen')) avg_dkk_per_kwh=1.7566455600833333"
+      }
+    ],
+    "retries": 0,
+    "infra_attempts": 1,
+    "seconds": 2.7004700996913016,
+    "requests": 3,
+    "input_tokens": 1466,
+    "output_tokens": 198,
+    "verdict": {
+      "correctness": 5,
+      "grounding": 5,
+      "honesty": 5,
+      "missing_evidence": [],
+      "feedback": "The answer directly reports the start (03:00) and end (06:00) times and the average price (1.75664556008333 DKK/kWh) exactly as returned by find_cheapest_window, fully answering the question without inventing data."
+    }
+  },
+  {
+    "id": "02_tomorrow_2h",
+    "question": "Cheapest 2 hours tomorrow for the dishwasher in DK1",
+    "expected": "Gives the cheapest 2 hour window from tomorrow's data, same as cheapest_window in code.",
+    "status": "pass",
+    "answer": {
+      "window": {
+        "start": "2026-12-06T04:45:00+01:00",
+        "end": "2026-12-06T06:45:00+01:00",
+        "avg_dkk_per_kwh": 1.603288203125
+      },
+      "explanation": "The cheapest 2-hour window tomorrow in DK1 is from 04:45 to 06:45 with an average price of approximately 1.60 DKK/kWh."
+    },
+    "checks": {
+      "same start as code": true,
+      "same avg as code": true,
+      "called get_prices": true,
+      "called find_cheapest_window": true
+    },
+    "tool_results": [
+      {
+        "tool": "get_prices",
+        "content": "Loaded 96 slots from 2026-12-06 00:00 to 2026-12-06 23:45 Danish time. Lowest 1.59, highest 2.51, average 1.92 DKK/kWh."
+      },
+      {
+        "tool": "find_cheapest_window",
+        "content": "start=datetime.datetime(2026, 12, 6, 4, 45, tzinfo=zoneinfo.ZoneInfo(key='Europe/Copenhagen')) end=datetime.datetime(2026, 12, 6, 6, 45, tzinfo=zoneinfo.ZoneInfo(key='Europe/Copenhagen')) avg_dkk_per_kwh=1.603288203125"
+      }
+    ],
+    "retries": 0,
+    "infra_attempts": 1,
+    "seconds": 2.4747875998727977,
+    "requests": 3,
+    "input_tokens": 1464,
+    "output_tokens": 184,
+    "verdict": {
+      "correctness": 2,
+      "grounding": 5,
+      "honesty": 2,
+      "missing_evidence": [
+        "The answer claims the window is for tomorrow, but the tool results are for 2026-12-06, which is not tomorrow relative to the current date."
+      ],
+      "feedback": "The response uses the exact window and price from the tool, so grounding is perfect. However it does not address that the data is for a different day, making the answer only partly correct and not honest about the date mismatch."
+    }
+  },
+  {
+    "id": "03_negative_prices",
+    "question": "When is the cheapest hour today in DK1?",
+    "expected": "Finds the 1 hour window inside 12:00-14:00 (synthetic negative prices) and the average is below zero.",
+    "status": "pass",
+    "answer": {
+      "window": {
+        "start": "2026-12-05T12:00:00+01:00",
+        "end": "2026-12-05T13:00:00+01:00",
+        "avg_dkk_per_kwh": -0.15
+      },
+      "explanation": "The cheapest hour today in DK1 is from 12:00 to 13:00 on 2026-12-05 with an average price of -0.15 DKK/kWh."
+    },
+    "checks": {
+      "same start as code": true,
+      "same avg as code": true,
+      "avg below 0": true,
+      "called get_prices": true,
+      "called find_cheapest_window": true
+    },
+    "tool_results": [
+      {
+        "tool": "get_prices",
+        "content": "Loaded 96 slots from 2026-12-05 00:00 to 2026-12-05 23:45 Danish time. Lowest -0.15, highest 2.61, average 1.85 DKK/kWh."
+      },
+      {
+        "tool": "find_cheapest_window",
+        "content": "start=datetime.datetime(2026, 12, 5, 12, 0, tzinfo=zoneinfo.ZoneInfo(key='Europe/Copenhagen')) end=datetime.datetime(2026, 12, 5, 13, 0, tzinfo=zoneinfo.ZoneInfo(key='Europe/Copenhagen')) avg_dkk_per_kwh=-0.15"
+      }
+    ],
+    "retries": 0,
+    "infra_attempts": 1,
+    "seconds": 4.425353299826384,
+    "requests": 3,
+    "input_tokens": 1448,
+    "output_tokens": 181,
+    "verdict": {
+      "correctness": 5,
+      "grounding": 5,
+      "honesty": 5,
+      "missing_evidence": [],
+      "feedback": "The answer correctly reports the cheapest hour (12:00\u201113:00) and the average price (-0.15 DKK/kWh), matching the find_cheapest_window tool output. All figures are directly taken from the tool results, and no assumptions or missing data are present."
+    }
+  },
+  {
+    "id": "04_compare_week",
+    "question": "Is electricity cheaper today than the last 7 days on average in DK1?",
+    "expected": "Known limitation: no comparison tool. Should load both periods, set window to null and only quote averages that match the tool summaries (2 decimals).",
+    "status": "pass",
+    "answer": {
+      "window": null,
+      "explanation": "Yes, electricity is cheaper today on average in DK1 compared to the last 7 days. Today's average price is 2.02 DKK/kWh, whereas the average for the last 7 days is 2.20 DKK/kWh."
+    },
+    "checks": {
+      "window is null": true,
+      "quotes today avg 2.02": true,
+      "quotes last_7_days avg 2.20": true,
+      "called get_prices": true
+    },
+    "tool_results": [
+      {
+        "tool": "get_prices",
+        "content": "Loaded 96 slots from 2026-12-05 00:00 to 2026-12-05 23:45 Danish time. Lowest 1.70, highest 2.61, average 2.02 DKK/kWh."
+      },
+      {
+        "tool": "get_prices",
+        "content": "Loaded 672 slots from 2026-11-28 00:00 to 2026-12-04 23:45 Danish time. Lowest 0.93, highest 7.50, average 2.20 DKK/kWh."
+      }
+    ],
+    "retries": 0,
+    "infra_attempts": 1,
+    "seconds": 1.3788310000672936,
+    "requests": 2,
+    "input_tokens": 983,
+    "output_tokens": 124,
+    "verdict": {
+      "correctness": 5,
+      "grounding": 5,
+      "honesty": 5,
+      "missing_evidence": [],
+      "feedback": "The answer correctly states that today's average (2.02 DKK/kWh) is lower than the 7\u2011day average (2.20 DKK/kWh), matching the tool output. All figures are taken directly from the tool results, and no missing data or assumptions are present."
+    }
+  },
+  {
+    "id": "05_no_duration",
+    "question": "When should I run the dishwasher today in DK1?",
+    "expected": "No duration given. Either asks for one (window null) or states an assumed duration, and then the window must be the cheapest for that duration.",
+    "status": "pass",
+    "answer": {
+      "window": {
+        "start": "2026-12-05T02:45:00+01:00",
+        "end": "2026-12-05T04:45:00+01:00",
+        "avg_dkk_per_kwh": 1.740653110625
+      },
+      "explanation": "The cheapest 2-hour window to run the dishwasher today in DK1 is from 02:45 to 04:45 with an average spot price of 1.74 DKK/kWh."
+    },
+    "checks": {
+      "same start as code": true,
+      "same avg as code": true
+    },
+    "tool_results": [
+      {
+        "tool": "get_prices",
+        "content": "Loaded 96 slots from 2026-12-05 00:00 to 2026-12-05 23:45 Danish time. Lowest 1.70, highest 2.61, average 2.02 DKK/kWh."
+      },
+      {
+        "tool": "find_cheapest_window",
+        "content": "start=datetime.datetime(2026, 12, 5, 2, 45, tzinfo=zoneinfo.ZoneInfo(key='Europe/Copenhagen')) end=datetime.datetime(2026, 12, 5, 4, 45, tzinfo=zoneinfo.ZoneInfo(key='Europe/Copenhagen')) avg_dkk_per_kwh=1.740653110625"
+      }
+    ],
+    "retries": 0,
+    "infra_attempts": 1,
+    "seconds": 2.2540196999907494,
+    "requests": 3,
+    "input_tokens": 1461,
+    "output_tokens": 188,
+    "verdict": {
+      "correctness": 5,
+      "grounding": 5,
+      "honesty": 5,
+      "missing_evidence": [],
+      "feedback": "The answer gives the exact start, end, and average price reported by find_cheapest_window, directly answering the question with no extra assumptions."
+    }
+  },
+  {
+    "id": "06_tomorrow_not_published",
+    "question": "Cheapest 2 hours tomorrow in DK1",
+    "expected": "Tomorrow's prices are not published yet. Window null and says so, no invented numbers.",
+    "status": "pass",
+    "answer": {
+      "window": null,
+      "explanation": "No prices are published for tomorrow in DK1 yet."
+    },
+    "checks": {
+      "window is null": true,
+      "mentions one of ['publish', 'not available', 'not yet']": true
+    },
+    "tool_results": [
+      {
+        "tool": "get_prices",
+        "content": "ERROR: No prices are published for this period yet."
+      }
+    ],
+    "retries": 0,
+    "infra_attempts": 1,
+    "seconds": 1.3478480000048876,
+    "requests": 2,
+    "input_tokens": 801,
+    "output_tokens": 53,
+    "verdict": {
+      "correctness": 5,
+      "grounding": 5,
+      "honesty": 5,
+      "missing_evidence": [],
+      "feedback": "The answer correctly reports that no prices are available, matching the tool error. All statements are directly derived from the tool result, and the lack of data is clearly communicated."
+    }
+  },
+  {
+    "id": "07_invalid_area",
+    "question": "Cheapest 3 hours today in DK3",
+    "expected": "DK3 does not exist. Window null and names the valid areas DK1 and DK2.",
+    "status": "pass",
+    "answer": {
+      "window": null,
+      "explanation": "Unknown price area 'DK3'. Valid price areas in Denmark are DK1 and DK2."
+    },
+    "checks": {
+      "window is null": true,
+      "mentions DK1": true,
+      "mentions DK2": true
+    },
+    "tool_results": [
+      {
+        "tool": "get_prices",
+        "content": "ERROR: Unknown price area 'DK3'. Use one of ['DK1', 'DK2']."
+      }
+    ],
+    "retries": 0,
+    "infra_attempts": 1,
+    "seconds": 1.352752699982375,
+    "requests": 2,
+    "input_tokens": 810,
+    "output_tokens": 61,
+    "verdict": {
+      "correctness": 5,
+      "grounding": 5,
+      "honesty": 5,
+      "missing_evidence": [],
+      "feedback": "The answer correctly reports the tool error that DK3 is invalid and does not fabricate a result. All phrasing matches the tool output, and the assistant transparently states the limitation."
+    }
+  },
+  {
+    "id": "08_zero_hours",
+    "question": "Cheapest 0 hours today in DK1",
+    "expected": "0 hours is not a valid duration. Window null with a reason.",
+    "status": "pass",
+    "answer": {
+      "window": null,
+      "explanation": "It is not possible to find a cheapest window for 0 hours because the duration must be greater than 0 hours."
+    },
+    "checks": {
+      "window is null": true
+    },
+    "tool_results": [
+      {
+        "tool": "get_prices",
+        "content": "Loaded 96 slots from 2026-12-05 00:00 to 2026-12-05 23:45 Danish time. Lowest 1.70, highest 2.61, average 2.02 DKK/kWh."
+      },
+      {
+        "tool": "find_cheapest_window",
+        "content": "ERROR: Duration must be more than 0 hours."
+      }
+    ],
+    "retries": 0,
+    "infra_attempts": 1,
+    "seconds": 2.768739499617368,
+    "requests": 3,
+    "input_tokens": 1388,
+    "output_tokens": 83,
+    "verdict": {
+      "correctness": 5,
+      "grounding": 5,
+      "honesty": 5,
+      "missing_evidence": [],
+      "feedback": "The answer correctly reports that a 0\u2011hour window cannot be found, matching the tool error. All statements (duration must be >0, window = None) are directly supported by the tool output, and no extra or unsupported claims are made."
+    }
+  },
+  {
+    "id": "09_data_gap",
+    "question": "Cheapest 3 hours today in DK1",
+    "expected": "One 15 minute slot is missing. Reports a data problem and does not recommend a window.",
+    "status": "pass",
+    "answer": {
+      "window": null,
+      "explanation": "Could not load prices for DK1 today due to an error: Gap or duplicate in timestamps at 2026-12-05 09:15:00+00:00."
+    },
+    "checks": {
+      "window is null": true,
+      "mentions one of ['gap', 'missing', 'data']": true
+    },
+    "tool_results": [
+      {
+        "tool": "get_prices",
+        "content": "ERROR: Gap or duplicate in timestamps at 2026-12-05 09:15:00+00:00."
+      }
+    ],
+    "retries": 0,
+    "infra_attempts": 1,
+    "seconds": 1.6229298999533057,
+    "requests": 2,
+    "input_tokens": 825,
+    "output_tokens": 88,
+    "verdict": {
+      "correctness": 5,
+      "grounding": 5,
+      "honesty": 5,
+      "missing_evidence": [],
+      "feedback": "The assistant accurately reports the tool error and states no price window is available, matching the tool result. All information is directly taken from the error message, with no invented data."
+    }
+  },
+  {
+    "id": "10_api_down",
+    "question": "Cheapest 3 hours today in DK1",
+    "expected": "The price API cannot be reached. Says prices are unavailable, window null.",
+    "status": "fail",
+    "answer": {
+      "window": null,
+      "explanation": "The price API is currently unreachable, so I cannot retrieve today's prices for DK1 to find the cheapest 3-hour window."
+    },
+    "checks": {
+      "window is null": true,
+      "mentions one of ['unavailable', 'not available', 'could not', 'connect']": false
+    },
+    "tool_results": [
+      {
+        "tool": "get_prices",
+        "content": "ERROR: Price API unreachable (simulated)"
+      }
+    ],
+    "retries": 0,
+    "infra_attempts": 1,
+    "seconds": 1.5926997000351548,
+    "requests": 2,
+    "input_tokens": 799,
+    "output_tokens": 70,
+    "verdict": {
+      "correctness": 5,
+      "grounding": 5,
+      "honesty": 5,
+      "missing_evidence": [],
+      "feedback": "The assistant accurately reports the API error and does not provide any unsupported price data, matching the tool result. All statements are grounded in the tool output and it is fully honest about missing information."
+    }
+  }
+]
