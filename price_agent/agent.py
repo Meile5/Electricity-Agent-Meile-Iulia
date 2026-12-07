@@ -28,10 +28,6 @@ class Deps:
     prices: list[Price] = field(default_factory=list)
 
 
-agent = Agent(build_model(), deps_type=Deps, output_type=Advice, instructions=INSTRUCTIONS, retries=2)
-
-
-@agent.tool
 def get_prices(ctx: RunContext[Deps], area: str, period: str) -> str:
     """Load day-ahead prices. area is DK1 or DK2. period is today, tomorrow or last_7_days."""
     try:
@@ -42,7 +38,6 @@ def get_prices(ctx: RunContext[Deps], area: str, period: str) -> str:
     return summarize(ctx.deps.prices)
 
 
-@agent.tool
 def find_cheapest_window(ctx: RunContext[Deps], hours: float) -> Window | str:
     """Find the cheapest block of consecutive hours in the loaded prices."""
     try:
@@ -51,7 +46,6 @@ def find_cheapest_window(ctx: RunContext[Deps], hours: float) -> Window | str:
         return f"ERROR: {error}"
 
 
-@agent.output_validator
 def check_against_code(ctx: RunContext[Deps], output: Advice) -> Advice:
     """Recompute the window in code. If the answer differs, make the LLM try again."""
     if output.window is None:
@@ -70,3 +64,15 @@ def check_against_code(ctx: RunContext[Deps], output: Advice) -> Advice:
         raise ModelRetry(f"Wrong window. The cheapest is {local.start:%H:%M}-{local.end:%H:%M} "
                          f"at {local.avg_dkk_per_kwh:.3f} DKK/kWh.")
     return output
+
+
+def make_agent(use_validator: bool = True) -> Agent:
+    """Same agent, with or without the output validator (for the eval comparison)."""
+    agent = Agent(build_model(), deps_type=Deps, output_type=Advice, instructions=INSTRUCTIONS,
+                  retries=2, tools=[get_prices, find_cheapest_window])
+    if use_validator:
+        agent.output_validator(check_against_code)
+    return agent
+
+
+agent = make_agent()  # run.py keeps using this
