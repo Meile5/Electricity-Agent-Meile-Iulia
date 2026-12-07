@@ -1,5 +1,6 @@
-.env
 .venv/
+.env
+logs/
 __pycache__/
 .pytest_cache/
 .idea/
